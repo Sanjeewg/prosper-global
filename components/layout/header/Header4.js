@@ -53,14 +53,10 @@ export default function Header4({ scroll, isMobileMenu, handleMobileMenu, isSide
                                         </div>
 
                                         <div className="main-header-one__right">
-                                            <div className="header-search-box" onClick={handlePopup}>
-                                                <Link href="#"
-                                                    className="main-menu__search search-toggler icon-search-interface-symbol">
+                                            <div className="header-cta-btn">
+                                                <Link className="thm-btn" href="/contact">
+                                                    <span className="txt">Book a Consultation</span>
                                                 </Link>
-                                            </div>
-
-                                            <div className="header-shopping-cart">
-                                                <Link href="#"><span className="icon-shopping-cart"></span></Link>
                                             </div>
                                         </div>
                                     </div>

@@ -23,7 +23,7 @@ export default function Home() {
 
     return (
         <>
-            <Layout headerStyle={4} footerStyle={1} breadcrumbTitle="Ui/Ux Designing">
+            <Layout headerStyle={1} footerStyle={1} breadcrumbTitle="Ui/Ux Designing">
                 <div>
                 {/*Start Services Details */}
                 <section className="services-details">

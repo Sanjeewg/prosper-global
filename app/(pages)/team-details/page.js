@@ -5,7 +5,7 @@ export default function Home() {
 
     return (
         <>
-            <Layout headerStyle={4} footerStyle={1} breadcrumbTitle="Team Details">
+            <Layout headerStyle={1} footerStyle={1} breadcrumbTitle="Team Details">
 
             <section className="team-details">
             {/* Start Team Details Top */}
@@ -222,4 +222,5 @@ export default function Home() {
         </>
     )
 }
+
 

@@ -25,19 +25,10 @@ export default function Header2({ scroll, isMobileMenu, handleMobileMenu, isSide
                                     </div>
 
                                     <div className="main-header-one__right">
-                                        <div className="header-search-box" onClick={handlePopup}>
-                                            <a href="#"
-                                                className="main-menu__search search-toggler icon-search-interface-symbol">
-                                            </a>
-                                        </div>
-
-                                        <div className="header-shopping-cart">
-                                            <a href="#"><span className="icon-shopping-cart"></span></a>
-                                        </div>
-                                        <div className="btn-box">
-                                            <a className="thm-btn" href="#">
-                                                <span className="txt">Discover More</span>
-                                            </a>
+                                        <div className="header-cta-btn">
+                                            <Link className="thm-btn" href="/contact">
+                                                <span className="txt">Book a Consultation</span>
+                                            </Link>
                                         </div>
                                     </div>
                                 </div>

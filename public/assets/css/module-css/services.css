@@ -5,7 +5,7 @@
     position: relative;
     display: block;
     padding: 120px 0 90px;
-    background: var(--thm-black);
+    background: var(--thm-gray-bg);
     z-index: 1;
 }
 
@@ -22,7 +22,7 @@
 }
 
 .service-one .sec-title h2 {
-    color: var(--thm-white);
+    color: var(--thm-black);
 }
 
 .service-one__single {
@@ -40,7 +40,7 @@
     left: 0px;
     bottom: 0px;
     right: 0px;
-    border: 1px solid #242b39;
+    border: 1px solid var(--thm-border);
     content: "";
 }
 
@@ -96,7 +96,7 @@
     position: absolute;
     left: 0;
     bottom: 8px;
-    color: #202835;
+    color: var(--thm-border);
     font-size: 40px;
     line-height: 50px;
     font-weight: 700;
@@ -116,7 +116,7 @@
 .service-one__single-inner .icon-box span {
     position: relative;
     display: inline-block;
-    color: var(--thm-white);
+    color: var(--thm-black);
     font-size: 65px;
     line-height: 65px;
     transition: all 600ms linear;
@@ -144,7 +144,7 @@
 }
 
 .service-one__single-inner .content-box h2 a {
-    color: var(--thm-white);
+    color: var(--thm-black);
 }
 
 .service-one__single-inner .content-box h2 a:hover {
@@ -152,7 +152,7 @@
 }
 
 .service-one__single-inner .content-box p {
-    color: #abafb5;
+    color: var(--thm-gray);
 }
 
 .service-one__single-inner .content-box .btn-box {
@@ -162,7 +162,7 @@
 }
 
 .service-one__single-inner .content-box .btn-box a {
-    color: var(--thm-white);
+    color: var(--thm-black);
     font-size: 14px;
     line-height: 24px;
     font-weight: 700;

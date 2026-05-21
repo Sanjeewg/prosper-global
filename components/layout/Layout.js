@@ -15,6 +15,7 @@ import Header4 from "./header/Header4"
 
 export default function Layout({ headerStyle, footerStyle, headTitle, breadcrumbTitle, children, wrapperCls }) {
     const [scroll, setScroll] = useState(0)
+    const [navHidden, setNavHidden] = useState(false)
     // Mobile Menu
     const [isMobileMenu, setMobileMenu] = useState(false)
     const handleMobileMenu = () => {
@@ -36,20 +37,36 @@ export default function Layout({ headerStyle, footerStyle, headTitle, breadcrumb
             live: false
         })
         window.wow.init()
-
-        document.addEventListener("scroll", () => {
-            const scrollCheck = window.scrollY > 100
-            if (scrollCheck !== scroll) {
-                setScroll(scrollCheck)
-            }
-        })
     }, [])
+
+    useEffect(() => {
+        let scrollTimeout
+
+        const handleScroll = () => {
+            setScroll(window.scrollY > 100)
+
+            if (!isMobileMenu) {
+                setNavHidden(true)
+                clearTimeout(scrollTimeout)
+                scrollTimeout = setTimeout(() => {
+                    setNavHidden(false)
+                }, 200)
+            }
+        }
+
+        window.addEventListener("scroll", handleScroll, { passive: true })
+
+        return () => {
+            window.removeEventListener("scroll", handleScroll)
+            clearTimeout(scrollTimeout)
+        }
+    }, [isMobileMenu])
     return (
         <>
             <DataBg />
             <div className={`body-dark-bg ${wrapperCls ? wrapperCls : ""}`} id="#top">
-                {!headerStyle && <Header1 scroll={scroll} isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu} handlePopup={handlePopup} isSidebar={isSidebar} handleSidebar={handleSidebar} />}
-                {headerStyle == 1 ? <Header1 scroll={scroll} isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu} handlePopup={handlePopup} isSidebar={isSidebar} handleSidebar={handleSidebar} /> : null}
+                {!headerStyle && <Header1 scroll={scroll} navHidden={navHidden} isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu} handlePopup={handlePopup} isSidebar={isSidebar} handleSidebar={handleSidebar} />}
+                {headerStyle == 1 ? <Header1 scroll={scroll} navHidden={navHidden} isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu} handlePopup={handlePopup} isSidebar={isSidebar} handleSidebar={handleSidebar} /> : null}
                 {headerStyle == 2 ? <Header2 scroll={scroll} isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu} handlePopup={handlePopup} isSidebar={isSidebar} handleSidebar={handleSidebar} /> : null}
                 {headerStyle == 3 ? <Header3 scroll={scroll} isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu} handlePopup={handlePopup} isSidebar={isSidebar} handleSidebar={handleSidebar} /> : null}
                 {headerStyle == 4 ? <Header4 scroll={scroll} isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu} handlePopup={handlePopup} isSidebar={isSidebar} handleSidebar={handleSidebar} /> : null}

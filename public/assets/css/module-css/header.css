@@ -4,20 +4,30 @@
 .nav-outer .mobile-nav-toggler {
     position: relative;
     float: right;
-    font-size: 40px;
-    line-height: 50px;
+    font-size: 24px;
+    line-height: 1;
     cursor: pointer;
     display: none;
     color: var(--thm-white);
-    margin-right: 30px;
-    top: 15px;
+    padding: 12px 8px;
+}
+
+/* Mobile toggler inside pill — hidden on desktop */
+.nav-pill .mobile-nav-toggler {
+    display: none;
+    font-size: 20px;
+    color: var(--thm-white);
+    cursor: pointer;
+    padding: 8px 10px;
+    flex-shrink: 0;
+    line-height: 1;
 }
 
 .nav-logo img,
 .site-logo {
-    height: 50px;
+    height: 38px;
     width: auto;
-    max-width: 180px;
+    max-width: 150px;
     object-fit: contain;
     display: block;
 }
@@ -285,12 +295,12 @@
 .menu-area .mobile-nav-toggler {
     position: relative;
     float: right;
-    font-size: 30px;
+    font-size: 24px;
     cursor: pointer;
     line-height: 1;
     color: var(--thm-white);
     display: none;
-    padding: 34px 0 35px;
+    padding: 12px 8px;
     transition: all 200ms linear;
     transition-delay: 0.1s;
     z-index: 5;
@@ -359,26 +369,13 @@
 }
 
 .sticky-menu {
+    /* kept for fallback — visual handled by nav-pill--sticky */
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    margin: auto;
-    background: #011C39;
-    -webkit-animation: 1000ms ease-in-out 0s normal none 1 running fadeInDown;
-    animation: 1000ms ease-in-out 0s normal none 1 running fadeInDown;
-    -webkit-box-shadow: 0 10px 15px rgba(25, 25, 25, 0.1);
-    box-shadow: 0 10px 15px rgba(25, 25, 25, 0.1);
-    border-radius: 0;
+    background: transparent;
     z-index: 99;
-    animation-name: menu_sticky;
-    animation-duration: 0.60s;
-    animation-timing-function: ease-out;
-    transition: all .25s ease-in-out;
-}
-
-.sticky-menu .navbar-wrap ul li a {
-    padding: 35px 0;
 }
 
 
@@ -439,45 +436,31 @@
 }
 
 .navbar-wrap ul li+li {
-    margin-left: 60px;
+    margin-left: 35px;
 }
 
 .navbar-wrap ul li a {
     position: relative;
     display: block;
-    color: var(--thm-white);
-    font-size: 16px;
-    line-height: 24px;
-    font-weight: 500;
+    color: rgba(255, 255, 255, 0.80);
+    font-size: 13.5px;
+    line-height: 20px;
+    font-weight: 400;
     text-transform: capitalize;
     font-family: var(--thm-font);
-    padding: 43.5px 0px 42.5px;
+    padding: 16px 0px;
+    letter-spacing: 0.02em;
     z-index: 1;
+    transition: color 0.2s ease;
 }
 
 .navbar-wrap>ul>li::after {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    right: 0;
-    height: 2px;
-    background: var(--thm-primary);
-    border-radius: 0px;
-    transition: transform 700ms ease;
-    transform: scale(0, 1);
-    transform-origin: left center;
-    content: "";
-}
-
-.navbar-wrap>ul>li.active:after,
-.navbar-wrap>ul>li:hover:after {
-    transform: scale(1, 1);
-    transform-origin: left center;
+    display: none;
 }
 
 .navbar-wrap>ul>li.active>a,
 .navbar-wrap>ul>li:hover>a {
-    color: var(--thm-primary);
+    color: var(--thm-primary) !important;
 }
 
 .main-menu .navigation li.menu-item-has-children .dropdown-btn {
@@ -559,15 +542,97 @@
 }
 
 /*=============================
-	Main Header One Css
+	Main Header One — Floating Rounded Pill
 ===============================*/
 .main-header-one {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     right: 0;
-    border-bottom: 1px solid rgba(var(--thm-white-rgb), 0.14);
-    z-index: 11;
+    background: transparent;
+    z-index: 99;
+    pointer-events: none;
+    transform: translateY(0);
+    opacity: 1;
+    transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.main-header-one.nav-hidden {
+    transform: translateY(calc(-100% - 24px));
+    opacity: 0;
+}
+
+/* Full-width transparent strip that holds the floating pill */
+.nav-float-wrapper {
+    pointer-events: none;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 16px 24px 0;
+}
+
+/* The rounded pill navbar */
+.nav-pill {
+    pointer-events: all;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1300px;
+    background: #1C1410;
+    border: 1px solid rgba(193, 178, 157, 0.18);
+    border-radius: 50px;
+    padding: 0 10px 0 24px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.45);
+    transition: all 0.3s ease;
+}
+
+.nav-pill--sticky {
+    background: rgba(26, 20, 16, 0.96);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.55);
+    border-color: rgba(193, 178, 157, 0.22);
+}
+
+.nav-pill__logo {
+    flex-shrink: 0;
+    padding: 10px 0;
+}
+
+.nav-pill__menu {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.nav-pill__cta {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 6px 6px 6px 12px;
+}
+
+.nav-pill__cta .nav-pill__btn {
+    padding: 7px 16px;
+    font-size: 11.5px;
+    line-height: 18px;
+    font-weight: 500;
+    border-radius: 50px;
+    background: var(--thm-primary);
+    border: 1px solid var(--thm-primary);
+    color: #fff;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    transition: all 0.25s ease;
+}
+
+.nav-pill__cta .nav-pill__btn:hover {
+    background: var(--thm-hover);
+    border-color: var(--thm-hover);
+    color: #fff;
+}
+
+.nav-pill__cta .nav-pill__btn .txt {
+    letter-spacing: 0.04em;
 }
 
 .main-header-one .auto-container {
@@ -603,9 +668,9 @@
 
 .main-header-one__left .logo-box a img,
 .main-header-one__left .logo-box a .site-logo {
-    height: 50px;
+    height: 38px;
     width: auto;
-    max-width: 180px;
+    max-width: 150px;
     object-fit: contain;
     display: block;
 }
@@ -752,7 +817,7 @@
 }
 
 .main-header-one.style3 .navbar-wrap>ul>li>a {
-    padding: 38.5px 0px 37.5px;
+    padding: 22px 0px;
 }
 
 /*=============================
@@ -897,4 +962,170 @@
 
 .main-header-one.style4 .menu-area .mobile-nav-toggler:hover {
     color: var(--thm-primary);
+}
+
+/*=============================
+	Premium Minimal Navbar (Option A)
+===============================*/
+.header-cta-btn {
+    position: relative;
+    display: block;
+    margin-left: 30px;
+}
+
+.header-cta-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 24px;
+}
+
+.header-cta-btn .thm-btn {
+    padding: 8px 20px;
+    font-size: 12.5px;
+    line-height: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+    border-radius: 6px;
+    background: var(--thm-primary);
+    border: 1px solid var(--thm-primary);
+    color: #fff;
+    letter-spacing: 0.02em;
+    transition: all 0.25s ease;
+}
+
+.header-cta-btn .thm-btn:hover {
+    background: var(--thm-hover);
+    border-color: var(--thm-hover);
+    color: #fff;
+}
+
+.header-cta-btn .header-outline-btn {
+    padding: 8px 20px;
+    font-size: 12.5px;
+    line-height: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+    border-radius: 6px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: rgba(255, 255, 255, 0.85);
+    letter-spacing: 0.02em;
+    transition: all 0.25s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.header-cta-btn .header-outline-btn:hover {
+    border-color: var(--thm-primary);
+    color: var(--thm-primary);
+}
+
+.header-cta-btn .thm-btn .txt {
+    letter-spacing: 0.05em;
+}
+
+.main-header-one.style2 .header-cta-btn,
+.main-header-one.style3 .header-cta-btn,
+.main-header-one.style4 .header-cta-btn {
+    margin-left: 20px;
+}
+
+.mobile-menu-cta {
+    position: relative;
+    display: block;
+    padding: 20px 25px 10px;
+}
+
+.mobile-menu-cta .thm-btn {
+    display: block;
+    text-align: center;
+    width: 100%;
+    padding: 14px 20px;
+}
+
+.main-header-one.style2,
+.main-header-one.style3,
+.main-header-one.style4 {
+    background: transparent;
+    position: relative;
+}
+
+.main-header-one.style2 .sticky-menu,
+.main-header-one.style3 .sticky-menu {
+    background: var(--thm-white);
+}
+
+/*=============================
+	Nav Pill — Mobile Responsive
+===============================*/
+@media (max-width: 1199px) {
+    .nav-float-wrapper {
+        padding: 12px 16px 0;
+    }
+
+    .nav-pill {
+        gap: 10px;
+        padding: 12px 14px 12px 20px;
+        border-radius: 44px;
+        min-height: 68px;
+    }
+
+    .nav-pill__menu {
+        display: none !important;
+    }
+
+    .nav-pill .mobile-nav-toggler {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        padding: 10px 12px;
+    }
+
+    .nav-pill__logo {
+        flex: 1;
+        min-width: 0;
+        padding: 8px 0;
+    }
+
+    .nav-pill__logo .site-logo {
+        height: 40px;
+        max-width: 140px;
+    }
+
+    .nav-pill__cta {
+        display: none !important;
+    }
+
+    .mobile-menu {
+        z-index: 9999;
+    }
+
+    .menu-backdrop {
+        z-index: 9998;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-float-wrapper {
+        padding: 10px 12px 0;
+    }
+
+    .nav-pill {
+        gap: 8px;
+        padding: 10px 12px 10px 16px;
+        border-radius: 40px;
+        min-height: 62px;
+    }
+
+    .nav-pill__logo .site-logo {
+        height: 36px;
+        max-width: 120px;
+    }
+
+    .nav-pill .mobile-nav-toggler {
+        font-size: 20px;
+        padding: 8px 10px;
+    }
 }

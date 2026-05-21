@@ -4,7 +4,7 @@ export default function Home() {
 
     return (
         <>
-            <Layout headerStyle={4} footerStyle={1} breadcrumbTitle="Project Details">
+            <Layout headerStyle={1} footerStyle={1} breadcrumbTitle="Project Details">
                 
             {/*Start Project Details */}
             <section className="project-details">

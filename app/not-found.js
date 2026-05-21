@@ -6,7 +6,7 @@ export default function Error404() {
 
     return (
         <>
-            <Layout headerStyle={2} footerStyle={1} breadcrumbTitle="404 Error">
+            <Layout headerStyle={1} footerStyle={1} breadcrumbTitle="404 Error">
             {/*Start Error Page */}
             <section className="error-page">
                 <div className="error-page__shape1">
@@ -37,3 +37,4 @@ export default function Error404() {
         </>
     )
 }
+

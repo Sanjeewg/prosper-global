@@ -8,7 +8,7 @@ export default function Home() {
 
     return (
         <>
-            <Layout headerStyle={4} footerStyle={1} breadcrumbTitle="Service Page">
+            <Layout headerStyle={1} footerStyle={1} breadcrumbTitle="Service Page">
                 <div>
                 {/*Start Service Two */}
                 <section className="service-two">

@@ -61,26 +61,26 @@
 	1. Variable CSS
 ===============================*/
 :root {
-    --thm-primary: #C8A96B;
-    --thm-primary-rgb: 200, 169, 107;
+    --thm-primary: #C1B29D;
+    --thm-primary-rgb: 193, 178, 157;
     --thm-white: #ffffff;
     --thm-white-rgb: 255, 255, 255;
     --thm-black: #1A1A1A;
     --thm-black-rgb: 26, 26, 26;
-    --thm-gray: #5E6B75;
-    --thm-gray-rgb: 94, 107, 117;
+    --thm-gray: #87705F;
+    --thm-gray-rgb: 135, 112, 95;
     --thm-gray-bg: #F8F6F1;
     --thm-gray-bg-rgb: 248, 246, 241;
-    --thm-secondary-bg: #ECE9E2;
+    --thm-secondary-bg: #CCC8C3;
     --thm-font-size: 16px;
     --thm-font-weight: 400;
     --thm-white-bg: #ffffff;
     --thm-heading-font-weight: 700;
-    --thm-navy: #0B1F33;
-    --thm-navy-rgb: 11, 31, 51;
-    --thm-hover: #B89558;
-    --thm-border: #D8D3CB;
-    --thm-secondary-text: #5E6B75;
+    --thm-navy: #87705F;
+    --thm-navy-rgb: 135, 112, 95;
+    --thm-hover: #7F6C54;
+    --thm-border: #CCC8C3;
+    --thm-secondary-text: #87705F;
     --thm-blue: #0d6efd;
     --thm-indigo: #6610f2;
     --thm-purple: #6f42c1;
@@ -7361,12 +7361,14 @@ Project Four Css
 
 @media only screen and (min-width: 992px) and (max-width: 1199px) {
 
-	.menu-area .navbar-wrap {
+	.menu-area .navbar-wrap,
+	.nav-pill__menu {
 		display: none !important;
 	}
 
-	.menu-area .mobile-nav-toggler {
-		display: block;
+	.menu-area .mobile-nav-toggler,
+	.nav-pill .mobile-nav-toggler {
+		display: flex !important;
 	}
 
 	.main-header-one.style2 .menu-area .mobile-nav-toggler {
@@ -7401,12 +7403,14 @@ Project Four Css
 
 @media only screen and (min-width: 768px) and (max-width: 991px) {
 
-	.menu-area .navbar-wrap {
+	.menu-area .navbar-wrap,
+	.nav-pill__menu {
 		display: none !important;
 	}
 
-	.menu-area .mobile-nav-toggler {
-		display: block;
+	.menu-area .mobile-nav-toggler,
+	.nav-pill .mobile-nav-toggler {
+		display: flex !important;
 	}
 
 	.main-header-one.style2 .menu-area .mobile-nav-toggler {
@@ -7447,12 +7451,14 @@ Project Four Css
 
 @media (max-width: 767px) {
 
-	.menu-area .navbar-wrap {
+	.menu-area .navbar-wrap,
+	.nav-pill__menu {
 		display: none !important;
 	}
 
-	.menu-area .mobile-nav-toggler {
-		display: block;
+	.menu-area .mobile-nav-toggler,
+	.nav-pill .mobile-nav-toggler {
+		display: flex !important;
 	}
 
 	.main-header-one.style2 .menu-area .mobile-nav-toggler {

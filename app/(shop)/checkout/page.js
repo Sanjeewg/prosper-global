@@ -4,7 +4,7 @@ export default function Home() {
 
     return (
         <>
-            <Layout headerStyle={4} footerStyle={1} breadcrumbTitle="Checkout">
+            <Layout headerStyle={1} footerStyle={1} breadcrumbTitle="Checkout">
                 <div>
                 <section className="checkout-area">
                     <div className="container">

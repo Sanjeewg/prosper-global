@@ -1,8 +1,9 @@
+'use client'
 import Link from "next/link"
-// import { useRouter } from "next/router"
+import { usePathname } from "next/navigation"
 
 export default function Menu() {
-    // const router = useRouter()
+    const pathname = usePathname()
 
     return (
         <>
@@ -67,49 +68,23 @@ export default function Menu() {
                 <li><Link href="/contact">Contact</Link></li>
             </ul> */}
                                     <ul className="navigation">
-                                        <li className="active"><Link href="/">Home</Link>
-                                        </li>
-                                        <li><Link href="/about">About</Link></li>
-                                        <li className="menu-item-has-children"><Link href="#">Services</Link>
+                                        <li className={pathname === "/" ? "active" : ""}><Link href="/">Home</Link></li>
+                                        <li className={pathname === "/about" ? "active" : ""}><Link href="/about">About</Link></li>
+                                        <li className={`menu-item-has-children ${["/service","/architecture","/interior-design","/uiux-designing","/building-renovation","/construction-site","/security-system"].includes(pathname) ? "active" : ""}`}>
+                                            <Link href="#">Services</Link>
                                             <ul className="sub-menu">
                                                 <li><Link href="/service">Services</Link></li>
                                                 <li><Link href="/architecture">Architecture</Link></li>
-                                                <li><Link href="/interior-design">Interior Design</Link>
-                                                </li>
-                                                <li><Link href="/uiux-designing">UiUx Designing</Link>
-                                                </li>
-                                                <li><Link href="/building-renovation">Building Renovation</Link>
-                                                </li>
-                                                <li><Link href="/construction-site">Construction Site</Link>
-                                                </li>
-                                                <li><Link href="/security-system">Security System</Link>
-                                                </li>
+                                                <li><Link href="/interior-design">Interior Design</Link></li>
+                                                <li><Link href="/uiux-designing">UiUx Designing</Link></li>
+                                                <li><Link href="/building-renovation">Building Renovation</Link></li>
+                                                <li><Link href="/construction-site">Construction Site</Link></li>
+                                                <li><Link href="/security-system">Security System</Link></li>
                                             </ul>
                                         </li>
-                                        <li className="menu-item-has-children"><Link href="#">Pages</Link>
-                                            <ul className="sub-menu">
-                                                <li><Link href="/team">Team</Link></li>
-                                                <li><Link href="/team-details">Team Details</Link>
-                                                </li>
-                                                <li><Link href="/projects">Projects</Link></li>
-                                                <li><Link href="/project-details">Project
-                                                        Details</Link></li>
-                                                <li><Link href="/testimonials">Testimonials</Link></li>
-                                                <li><Link href="/pricing">Pricing</Link></li>
-                                                <li><Link href="/faq">Faq</Link></li>
-                                                <li><Link href="/error">Error</Link></li>
-                                            </ul>
-                                        </li>
-                                        <li className="menu-item-has-children"><Link href="#">Blog</Link>
-                                            <ul className="sub-menu">
-                                                <li><Link href="/blog">Blog</Link></li>
-                                                <li><Link href="/blog-sidebar">Blog Sidebar</Link>
-                                                </li>
-                                                <li><Link href="/blog-details">Blog Details</Link>
-                                                </li>
-                                            </ul>
-                                        </li>
-                                        <li><Link href="/contact">Contact</Link></li>
+                                        <li className={pathname === "/projects" ? "active" : ""}><Link href="/projects">Projects</Link></li>
+                                        <li className={pathname === "/blog" ? "active" : ""}><Link href="/blog">Blog</Link></li>
+                                        <li className={pathname === "/contact" ? "active" : ""}><Link href="/contact">Contact</Link></li>
                                     </ul>
         </>
     )

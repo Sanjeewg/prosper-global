@@ -10,7 +10,7 @@ export default function Home() {
     }
     return (
         <>
-            <Layout headerStyle={4} footerStyle={1} breadcrumbTitle="Pricing Table">
+            <Layout headerStyle={1} footerStyle={1} breadcrumbTitle="Pricing Table">
                 <div>
                 {/*Start Pricing One */}
                 <section className="pricing-one">

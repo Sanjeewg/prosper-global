@@ -28,10 +28,10 @@ export default function Header3({ scroll, isMobileMenu, handleMobileMenu, isSide
                                     </div>
 
                                     <div className="main-header-one__right">
-                                        <div className="header-search-box" onClick={handlePopup}>
-                                            <a href="#"
-                                                className="main-menu__search search-toggler icon-search-interface-symbol">
-                                            </a>
+                                        <div className="header-cta-btn">
+                                            <Link className="thm-btn" href="/contact">
+                                                <span className="txt">Book a Consultation</span>
+                                            </Link>
                                         </div>
                                     </div>
                                 </div>

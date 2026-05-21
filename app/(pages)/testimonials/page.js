@@ -4,7 +4,7 @@ export default function Home() {
 
     return (
         <>
-            <Layout headerStyle={4} footerStyle={1} breadcrumbTitle="Testimonials">
+            <Layout headerStyle={1} footerStyle={1} breadcrumbTitle="Testimonials">
                 <div>
                 {/*Start Testimonials Two */}
                 <section className="testimonials-two testimonials-two--testimonials">
@@ -207,3 +207,4 @@ export default function Home() {
         </>
     )
 }
+

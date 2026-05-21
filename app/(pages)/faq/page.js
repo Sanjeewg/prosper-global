@@ -22,7 +22,7 @@ export default function Home() {
     }
     return (
         <>
-            <Layout headerStyle={4} footerStyle={1} breadcrumbTitle="Our Faq’s">
+            <Layout headerStyle={1} footerStyle={1} breadcrumbTitle="Our Faq’s">
                 <div>
                 {/*Start Faq One */}
                 <section className="faq-one faq-one--faq">
@@ -195,4 +195,5 @@ export default function Home() {
         </>
     )
 }
+
 
